@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP开店创业大课报名系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        .tech-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .tech-border {
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #667eea, #764ba2) border-box;
+        }
+        .certificate-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 报名页面 -->
+    <div id="registrationPage" class="min-h-screen">
+        <div class="tech-gradient text-white py-6">
+            <div class="container mx-auto px-4">
+                <h1 class="text-2xl font-bold text-center">IP开店创业大课</h1>
+                <p class="text-center mt-2 opacity-90">报名系统</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-6">
+            <form id="registrationForm" class="bg-white rounded-lg shadow-lg p-6 tech-border">
+                <h2 class="text-xl font-semibold mb-6 text-gray-800">填写报名信息</h2>
+                
+                <!-- 姓名 -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        姓名 <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="name" required 
+                           class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+                           placeholder="请输入您的姓名">
+                </div>
+                
+                <!-- 所在城市 -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">所在城市</label>
+                    <input type="text" id="city" 
+                           class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+                           placeholder="示例：中山">
+                </div>
+                
+                <!-- 品牌或公司 -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        品牌或公司 <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="company" required 
+                           class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+                           placeholder="请输入您的品牌或公司名称">
+                </div>
+                
+                <!-- 是否已交报名费 -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        是否已交报名费 <span class="text-red-500">*</span>
+                    </label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="paymentStatus" value="已交费" required class="mr-2">
+                            <span>已交费</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="paymentStatus" value="未交费" required class="mr-2">
+                            <span>未交费</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 邀请人姓名 -->
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">
+                        邀请人姓名 <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="inviter" required 
+                           class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+                           placeholder="请输入邀请人姓名">
+                </div>
+                
+                <button type="submit" 
+                        class="w-full tech-gradient text-white py-3 px-4 rounded-lg font-medium text-lg glow-effect hover:opacity-90 transition-opacity">
+                    提交报名
+                </button>
+            </form>
+        </div>
+        
+        <footer class="text-center text-gray-500 text-sm py-4">
+            <p>© 2024 IP开店创业大课报名系统 v1.0</p>
+        </footer>
+    </div>
+
+    <!-- 报名凭证页面 -->
+    <div id="certificatePage" class="hidden min-h-screen">
+        <div class="tech-gradient text-white py-6">
+            <div class="container mx-auto px-4">
+                <h1 class="text-2xl font-bold text-center">报名成功</h1>
+                <p class="text-center mt-2 opacity-90">您的报名凭证</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-6">
+            <div id="certificate" class="certificate-bg rounded-lg p-8 text-white relative overflow-hidden glow-effect">
+                <!-- 装饰性背景元素 -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-12 -mb-12"></div>
+                
+                <div class="relative z-10">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold mb-2">🎉 恭喜你成功报名参加</h2>
+                        <h1 class="text-3xl font-bold text-yellow-300">IP开店创业大课</h1>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 mb-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold mb-2" id="certificateName"></div>
+                            <div class="text-lg mb-1">邀请人：<span id="certificateInviter" class="font-semibold"></span></div>
+                            <div class="text-sm opacity-80" id="certificateCompany"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <h3 class="font-bold mb-2">📅 会议报道信息</h3>
+                        <p class="text-sm">报道时间：2025年9月9日，13:00-14:30</p>
+                        <p class="text-sm">地址：广州番禺奥园高尔夫酒店一楼国际会议中心</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 space-y-3">
+                <button onclick="saveCertificate()" 
+                        class="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-medium text-lg hover:bg-green-700 transition-colors">
+                    💾 保存凭证到相册
+                </button>
+                <button onclick="backToForm()" 
+                        class="w-full bg-gray-600 text-white py-3 px-4 rounded-lg font-medium text-lg hover:bg-gray-700 transition-colors">
+                    返回报名页面
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理后台 -->
+    <div id="adminPage" class="hidden min-h-screen bg-gray-100">
+        <div class="bg-white shadow-sm border-b">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold text-gray-800">管理后台</h1>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                        退出登录
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-6">
+            <!-- 统计面板 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-sm text-gray-500">今日报名</h3>
+                    <p class="text-2xl font-bold text-blue-600" id="todayCount">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-sm text-gray-500">本周报名</h3>
+                    <p class="text-2xl font-bold text-green-600" id="weekCount">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-sm text-gray-500">累计报名</h3>
+                    <p class="text-2xl font-bold text-purple-600" id="totalCount">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-sm text-gray-500">已交费人数</h3>
+                    <p class="text-2xl font-bold text-orange-600" id="paidCount">0</p>
+                </div>
+            </div>
+            
+            <!-- 筛选器 -->
+            <div class="bg-white p-4 rounded-lg shadow mb-6">
+                <h3 class="text-lg font-semibold mb-4">数据筛选</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <select id="cityFilter" class="border rounded px-3 py-2">
+                        <option value="">所有城市</option>
+                    </select>
+                    <select id="paymentFilter" class="border rounded px-3 py-2">
+                        <option value="">支付状态</option>
+                        <option value="已交费">已交费</option>
+                        <option value="未交费">未交费</option>
+                    </select>
+                    <button onclick="applyFilters()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                        应用筛选
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数据表格 -->
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="px-4 py-3 border-b">
+                    <h3 class="text-lg font-semibold">报名记录</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">姓名</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">城市</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">公司</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">支付状态</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">邀请人</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">报名时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrationTable" class="divide-y divide-gray-200">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg w-80">
+            <h2 class="text-xl font-bold mb-4">管理员登录</h2>
+            <input type="password" id="adminPassword" placeholder="请输入密码" 
+                   class="w-full px-3 py-2 border rounded mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="flex space-x-2">
+                <button onclick="adminLogin()" class="flex-1 bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
+                    登录
+                </button>
+                <button onclick="closeLoginModal()" class="flex-1 bg-gray-500 text-white py-2 rounded hover:bg-gray-600">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg md:hidden">
+        <div class="flex">
+            <button onclick="showRegistration()" class="flex-1 py-3 text-center text-blue-600 border-r">
+                📝 报名
+            </button>
+            <button onclick="showLoginModal()" class="flex-1 py-3 text-center text-gray-600">
+                🔧 管理
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 数据存储
+        let registrations = JSON.parse(localStorage.getItem('registrations') || '[]');
+        
+        // 报名表单提交
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                city: document.getElementById('city').value,
+                company: document.getElementById('company').value,
+                paymentStatus: document.querySelector('input[name="paymentStatus"]:checked').value,
+                inviter: document.getElementById('inviter').value,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString('zh-CN')
+            };
+            
+            // 保存数据
+            registrations.push(formData);
+            localStorage.setItem('registrations', JSON.stringify(registrations));
+            
+            // 显示凭证
+            showCertificate(formData);
+        });
+        
+        // 显示凭证
+        function showCertificate(data) {
+            document.getElementById('certificateName').textContent = data.name;
+            document.getElementById('certificateInviter').textContent = data.inviter;
+            document.getElementById('certificateCompany').textContent = data.company;
+            
+            document.getElementById('registrationPage').classList.add('hidden');
+            document.getElementById('certificatePage').classList.remove('hidden');
+        }
+        
+        // 保存凭证
+        function saveCertificate() {
+            const certificate = document.getElementById('certificate');
+            
+            html2canvas(certificate, {
+                backgroundColor: null,
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = '报名凭证.png';
+                link.href = canvas.toDataURL('image/png');
+                
+                // 触发下载
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                alert('凭证已保存到下载文件夹！');
+            }).catch(err => {
+                console.error('保存失败:', err);
+                alert('保存失败，请重试');
+            });
+        }
+        
+        // 返回报名页面
+        function backToForm() {
+            document.getElementById('certificatePage').classList.add('hidden');
+            document.getElementById('registrationPage').classList.remove('hidden');
+            document.getElementById('registrationForm').reset();
+        }
+        
+        // 显示登录模态框
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+        
+        // 关闭登录模态框
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        // 管理员登录
+        function adminLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'qimei123') {
+                closeLoginModal();
+                showAdmin();
+            } else {
+                alert('密码错误！');
+            }
+        }
+        
+        // 显示管理后台
+        function showAdmin() {
+            document.getElementById('registrationPage').classList.add('hidden');
+            document.getElementById('certificatePage').classList.add('hidden');
+            document.getElementById('adminPage').classList.remove('hidden');
+            loadAdminData();
+        }
+        
+        // 显示报名页面
+        function showRegistration() {
+            document.getElementById('adminPage').classList.add('hidden');
+            document.getElementById('certificatePage').classList.add('hidden');
+            document.getElementById('registrationPage').classList.remove('hidden');
+        }
+        
+        // 退出登录
+        function logout() {
+            showRegistration();
+        }
+        
+        // 加载管理数据
+        function loadAdminData() {
+            updateStatistics();
+            updateCityFilter();
+            updateTable();
+        }
+        
+        // 更新统计数据
+        function updateStatistics() {
+            const today = new Date().toLocaleDateString('zh-CN');
+            const thisWeek = getThisWeekDates();
+            
+            const todayCount = registrations.filter(r => r.date === today).length;
+            const weekCount = registrations.filter(r => thisWeek.includes(r.date)).length;
+            const totalCount = registrations.length;
+            const paidCount = registrations.filter(r => r.paymentStatus === '已交费').length;
+            
+            document.getElementById('todayCount').textContent = todayCount;
+            document.getElementById('weekCount').textContent = weekCount;
+            document.getElementById('totalCount').textContent = totalCount;
+            document.getElementById('paidCount').textContent = paidCount;
+        }
+        
+        // 获取本周日期
+        function getThisWeekDates() {
+            const today = new Date();
+            const firstDay = new Date(today.setDate(today.getDate() - today.getDay()));
+            const dates = [];
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(firstDay);
+                date.setDate(firstDay.getDate() + i);
+                dates.push(date.toLocaleDateString('zh-CN'));
+            }
+            
+            return dates;
+        }
+        
+        // 更新城市筛选器
+        function updateCityFilter() {
+            const cities = [...new Set(registrations.map(r => r.city).filter(c => c))];
+            const select = document.getElementById('cityFilter');
+            
+            // 清空现有选项（保留第一个）
+            while (select.children.length > 1) {
+                select.removeChild(select.lastChild);
+            }
+            
+            // 添加城市选项
+            cities.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                select.appendChild(option);
+            });
+        }
+        
+        // 更新表格
+        function updateTable(filteredData = null) {
+            const data = filteredData || registrations;
+            const tbody = document.getElementById('registrationTable');
+            
+            tbody.innerHTML = '';
+            
+            data.reverse().forEach(registration => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-4 py-3 text-sm">${registration.name}</td>
+                    <td class="px-4 py-3 text-sm">${registration.city || '-'}</td>
+                    <td class="px-4 py-3 text-sm">${registration.company}</td>
+                    <td class="px-4 py-3 text-sm">
+                        <span class="px-2 py-1 text-xs rounded-full ${registration.paymentStatus === '已交费' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${registration.paymentStatus}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">${registration.inviter}</td>
+                    <td class="px-4 py-3 text-sm">${new Date(registration.timestamp).toLocaleString('zh-CN')}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // 应用筛选
+        function applyFilters() {
+            const cityFilter = document.getElementById('cityFilter').value;
+            const paymentFilter = document.getElementById('paymentFilter').value;
+            
+            let filteredData = registrations;
+            
+            if (cityFilter) {
+                filteredData = filteredData.filter(r => r.city === cityFilter);
+            }
+            
+            if (paymentFilter) {
+                filteredData = filteredData.filter(r => r.paymentStatus === paymentFilter);
+            }
+            
+            updateTable(filteredData);
+        }
+        
+        // 键盘事件
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.getElementById('loginModal').classList.contains('hidden') === false) {
+                adminLogin();
+            }
+        });
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端适配
+            if (window.innerWidth >= 768) {
+                document.querySelector('.fixed.bottom-0').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
